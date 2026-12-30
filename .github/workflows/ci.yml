@@ -2,8 +2,8 @@ name: QA Automation CI
 
 on:
   push:
-  branches:
-    - main
+    branches:
+      - main
   pull_request:
     branches:
       - main
@@ -14,11 +14,14 @@ jobs:
     steps:
       - name: Descargar codigo
         uses: actions/checkout@v4
+
       - name: Instalar python
         uses: actions/setup-python@v5
-    with:
-        python-version: "3.11"
+        with:
+          python-version: "3.11"
+
       - name: Instalar dependencias
         run: pip install -r Requirements.txt
+
       - name: Ejecutar pruebas
-        run: pytest -v
+        run: pytest -v Tests/Test_login.py
