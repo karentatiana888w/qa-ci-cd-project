@@ -11,3 +11,11 @@ def test_password():
 
 def test_role():
     assert "admin" == "admin"
+
+from unittest.mock import MagicMock
+
+def test_login_con_mock():
+    servicio_auth = MagicMock()
+    servicio_auth.verificar.return_value = True
+    assert servicio_auth.verificar("ana", "1234") is True
+    servicio_auth.verificar.assert_called_once_with("ana", "1234")
